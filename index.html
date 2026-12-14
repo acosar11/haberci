@@ -9037,7 +9037,7 @@ return {F47,H47,head,draw,nameId,portrait,hd,get gok(){return L46.gok},fer:L46.f
 })();
 
 /* ---- 11.59–11.60 · bütün yüzler yeni kütüphaneden (FL47): sen, Ülkü, Barış, Gökhun, Ferit, Taylan, Hacer Hanım, kurul, garson, yabancı, muhabir, subay ---- */
-const KIZ47=()=>{try{const P=parent;if(P.KIZ47F!=null)return !!P.KIZ47F;return !!(P.S&&P.S.sex==='k')}catch(_){return false}};
+const KIZ47=()=>{try{const P=parent;if(P.KIZ47F!=null)return !!P.KIZ47F;return !!(P.S&&P.S.sex==='k')||P.SEX47==='k'}catch(_){return false}};
 const BUSTX={};
 ['p','u','u2','b','g','f','t','h','k1','k2','k3','w','y','m','e','ke','la','ts','sv'].forEach(id=>{BUSTX[id]=(x,y,s,o)=>id==='g'?s46.gok(x,y,s,o):id==='f'?s46.fer(x,y,s,o):FL47.draw(x,y,s,Object.assign({},o,{id}),id==='p'&&KIZ47())});
 const INS47=(str,add)=>{const i=str.lastIndexOf('</g>');return i<0?str+add:str.slice(0,i)+add+str.slice(i)};
@@ -10129,7 +10129,7 @@ SC11.ani12={t:['ERZURUM · KIŞ','Cenaze'],sh:{
   <g transform="translate(180 300)"><rect x="-50" y="-14" width="100" height="22" rx="4" fill="#2a5a3a"/><path d="M-50 -14 Q0 -26 50 -14" fill="#3a6a4a"/><text y="2" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#e8d88a">۞</text></g>
   ${[[70,400,1.15,'#26242a'],[130,410,1.3,'#2e2a26'],[220,408,1.25,'#26282e'],[290,402,1.1,'#2a2622']].map(([x,y,s,c],k)=>`<g transform="translate(${x} ${y}) scale(${s})" class="${k===1?'s60sh':''}">${back56({coat:c,hair:k===1?'#7a7268':'#2a2420'},k).replace('class="s55lg"','').replace('class="s55lg2"','')}</g>`).join('')}
   ${g60.kar(34)}${g55.vin(u,.4)}${g60.lbl('ERZURUM · KIŞ')}`}},
- kapi:{full:1,fb:1,svg:()=>{const u='s60_'+(++S60N);const film=(()=>{try{return !!parent.S.flags.film}catch(_){return false}})();return `${g60.defs(u)}${mez60(u)}
+ kapi:{full:1,fb:1,svg:()=>{const u='s60_'+(++S60N);const film=(()=>{try{return !!parent.FILM47}catch(_){return false}})();return `${g60.defs(u)}${mez60(u)}
   <g transform="translate(180 330)"><rect x="-110" y="-230" width="40" height="230" fill="#9a948a"/><rect x="70" y="-230" width="40" height="230" fill="#9a948a"/><path d="M-110 -230 Q0 -300 110 -230 L110 -210 Q0 -270 -110 -210Z" fill="#8a847a"/><text y="-238" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#3a3630">MEZARLIK</text>${[...Array(8)].map((_,k)=>`<path d="M${-66+k*18} -200 v200" stroke="#2a2a2a" stroke-width="3"/>`).join('')}</g>
   <g ${film?'':`filter="url(#${u}b6)"`}>${fig56(180,402,.52,film?{id:'p',headSvg:FL47.hd('f',0,0,1),coat:'#3a3e46',shirt:'#ecebe6',pants:'#2a2c32',arms:[[-56,140,-46,200],[60,120,46,170]],hand:'<g transform="translate(46 180)"><rect x="-16" y="-10" width="32" height="22" fill="#e8d8b0"/></g>'}:{id:'ba',coat:'#3a3e46',shirt:'#8a8272',pants:'#2a2c32',arms:[[-56,140,-46,200],[60,120,46,170]],hand:'<g transform="translate(46 180)"><rect x="-16" y="-10" width="32" height="22" fill="#e8d8b0"/></g>'})}</g>
   ${g60.kar(30)}${g55.vin(u,.45)}`}},
@@ -10338,6 +10338,73 @@ try{const A=SC11.arif56.sh;
   ${fig56(182,452,.62,{id:'ar',coat:'#141418',shirt:'#141418',pants:'#1a1a1e',chest:'<path d="M-30 44 L-6 212 M30 44 L6 212" stroke="#7a1f2a" stroke-width="14"/><path d="M-30 44 L-6 212 M30 44 L6 212" stroke="#c8a848" stroke-width="1.4" stroke-dasharray="4 4"/>',arms:[[-64,100,-82,10],[60,140,52,206]],hand:'<g transform="translate(-82 -4) rotate(-18)"><rect x="-8" y="-34" width="16" height="52" rx="7" fill="#f2ead8"/><rect x="-9" y="-10" width="18" height="6" fill="#7a1f2a"/></g>'+KEP})}
   ${g55.vin(u,.3)}${g55.lbl('HAZİRAN · MEZUNİYET')}`}};
  if(SCD.arif56&&SCD.arif56!==SC11.arif56)Object.assign(SCD.arif56.sh,A)}catch(e){console.error(e)}
+
+/* ---- 11.86 · yeni sahneler: Barış'ın son haberi, Arif'in seçimi, Taylan'ın ilk ipucu (anı), Ülkü'nün Bartın'ı ---- */
+try{document.head.insertAdjacentHTML('beforeend',`<style id="s63css">
+.s63ty{animation:s63ty 4s steps(40) both}@keyframes s63ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.s63kr{animation:s63kr 4s steps(40) both}@keyframes s63kr{from{transform:translateX(-120px)}to{transform:translateX(0)}}
+.s63ka{transform-box:fill-box;transform-origin:50% 100%;animation:s63ka .18s ease-in-out infinite alternate}@keyframes s63ka{to{transform:translateY(3px)}}
+.s63bs{animation:s63bs 12s linear infinite}@keyframes s63bs{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.s63sm{animation:s63sm 4s ease-out infinite;opacity:0}@keyframes s63sm{0%{transform:translate(0,0) scale(.5);opacity:.6}100%{transform:translate(14px,-70px) scale(2.2);opacity:0}}
+.s63fg{animation:s63fg 14s ease-in-out infinite alternate}@keyframes s63fg{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.s63ds{animation:s63ds 10s linear infinite}@keyframes s63ds{from{transform:translate(0,0)}to{transform:translate(30px,140px)}}
+.s63do{animation:s63do 3s ease-in-out 1s both}@keyframes s63do{from{opacity:0}to{opacity:1}}
+.s63lo{animation:s63lo 1.2s ease-in 4.4s both}@keyframes s63lo{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){[class^="s63"]{animation:none!important;opacity:1!important}}</style>`)}catch(_){}
+var S63N=0;
+const daktilo63=(u,txt)=>`${g60.defs(u)}<rect width="360" height="420" fill="#3a2a1c"/>${g60.isik(220,80,170,'#ffd890',.35)}
+ <g transform="translate(180 150)"><rect x="-110" y="-140" width="220" height="250" fill="#f2ead6"/><text x="-96" y="-114" font-family="IBM Plex Mono,monospace" font-size="8" fill="#5a4a3a">BAŞKENT POSTASI · TASLAK</text><text x="-96" y="-96" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#1e1a14">Kuğu'nun Kanatları Altında</text>
+  ${[...Array(5)].map((_,k)=>`<path d="M-96 ${-74+k*12} h${k===4?120:192}" stroke="#a89a82" stroke-width="2"/>`).join('')}
+  <foreignObject x="-98" y="-6" width="196" height="110"><div xmlns="http://www.w3.org/1999/xhtml" class="s63ty" style="font:9.4px/1.35 'IBM Plex Mono',monospace;color:#1e1a14">${txt||''}</div></foreignObject></g>
+ <g transform="translate(180 330)"><rect x="-140" y="-46" width="280" height="40" rx="8" fill="#2a2a2e"/><rect x="-150" y="-10" width="300" height="70" rx="10" fill="#1e1e22"/>${[0,1,2].map(r=>[...Array(10-r)].map((_,c)=>`<g class="${(c+r)%4===0?'s63ka':''}" style="animation-delay:-${((c*7+r)%5)*.06}s"><circle cx="${-112+c*25+r*12}" cy="${4+r*16}" r="8" fill="#e8e4d8"/><circle cx="${-112+c*25+r*12}" cy="${4+r*16}" r="6" fill="#f4f0e8"/></g>`).join('')).join('')}<rect x="-150" y="-52" width="300" height="10" rx="4" fill="#3a3a3e"/><circle cx="-160" cy="-48" r="10" fill="#3a3a3e"/><circle cx="160" cy="-48" r="10" fill="#3a3a3e"/></g>
+ <g transform="translate(70 260)"><path d="M-6 0 L-7 -24 L7 -24 L6 0Z" fill="#9a2e12" opacity=".85"/></g>${g55.vin(u,.45)}`;
+SC11.haber63={t:['ARŞİV','Barış\'ın son haberi'],sh:{
+ sayfa:{full:1,svg:()=>{const u='s63_'+(++S63N);let t='';try{t=parent.HABER63T||''}catch(_){}return daktilo63(u,t)+g60.lbl('TASLAK',1)}},
+ kupur:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#ece6d4"/><g transform="translate(180 210) rotate(-2)"><rect x="-130" y="-170" width="260" height="340" fill="#f6f0dc"/><text y="-140" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#1e1a14">BAŞKENT POSTASI</text><path d="M-120 -128 h240" stroke="#1e1a14" stroke-width="2"/><text y="-98" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#1e1a14" class="s63do">BELGEYE BAKIN</text><text y="-78" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#3a3a3a" class="s63do">${(()=>{try{return parent.HABER63A||''}catch(_){return ''}})()}</text>${[...Array(14)].map((_,k)=>`<path d="M${k%2?-120:4} ${-56+Math.floor(k/2)*24} h116" stroke="#8a8476" stroke-width="2.4"/>`).join('')}</g>${g55.vin(u,.3)}`}}
+}};
+const kir63=(u)=>`<rect width="360" height="420" fill="#4a3a2a"/>${[...Array(12)].map((_,k)=>`<rect x="${k*32}" y="0" width="30" height="240" fill="${k%2?'#54422e':'#4e3c28'}"/>`).join('')}<g transform="translate(40 40)"><rect width="120" height="70" fill="#1c2236"/><path d="M60 0 v70" stroke="#3a2a1c" stroke-width="5"/><rect width="120" height="70" fill="none" stroke="#2e2018" stroke-width="6"/></g><g transform="translate(220 50)"><rect width="100" height="40" fill="#e8e0cc"/><text x="50" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#7a1f2a" font-weight="700">KIRAATHANE</text></g>${g60.isik(180,60,140,'#ffd890',.3)}<rect y="240" width="360" height="180" fill="#3a2a1c"/>`;
+SC11.arifsec63={t:['ULUS · KIRAATHANE · GECE','Arif\'in seçimi'],sh:{
+ kir:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${kir63(u)}
+  ${fig56(110,392,.44,F55(AR57,{legs:'sit',arms:[[-58,140,-34,206],[58,140,40,210]]}))}${fig56(250,392,.44,{id:'yb',coat:'#3a3630',shirt:'#6a6258',pants:'#2a2824',legs:'sit',arms:[[-58,120,-60,180],[58,140,30,206]]})}
+  <path d="M40 320 L320 320 L334 340 L26 340Z" fill="#6a4a30"/><path d="M26 340 L334 340 L334 420 L26 420Z" fill="#4a3220"/>${g55.cay(120,320,.8,1)}${g55.cay(240,320,.8,1)}
+  <g transform="translate(182 318)"><rect x="-26" y="-22" width="52" height="24" rx="5" fill="#2a2a2e"/><path d="M-20 -22 q20 -14 40 0" stroke="#1a1a1e" stroke-width="4" fill="none"/></g>
+  ${[0,1,2,3].map(k=>`<rect x="${70+k*12}" y="${310}" width="9" height="12" rx="1" fill="#e8e0c8"/>`).join('')}${g55.vin(u,.4)}${g60.lbl('ULUS · 22.40',1)}`}},
+ tel:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#141824"/><rect x="60" y="120" width="240" height="220" fill="#4a3a2a"/><rect x="80" y="150" width="90" height="120" fill="#ffd890" opacity=".7"/><text x="230" y="146" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#e8c98a">KIRAATHANE</text><rect y="340" width="360" height="80" fill="#2a2a2e"/>
+  <g transform="translate(300 340)"><rect x="-2" y="-170" width="4" height="170" fill="#2a2a2a"/><path d="M-12 -172 h24 l-4 -10 h-16Z" fill="#2a2a2a"/>${g60.isik(0,-160,70,'#ffd890',.5)}</g>
+  ${fig56(222,404,.56,F55(AR57,{arms:[[-56,140,-46,200],[60,70,30,6]],hand:'<g transform="translate(30 -4)"><rect x="-6" y="-16" width="12" height="26" rx="3" fill="#141418"/></g>'}))}${g55.vin(u,.5)}`}},
+ red:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${kir63(u)}<g opacity=".9">${fig56(250,392,.44,{id:'yb',coat:'#3a3630',shirt:'#6a6258',pants:'#2a2824',arms:[[-56,140,-46,200],[56,140,46,200]]})}</g>${fig56(110,392,.44,F55(AR57,{legs:'sit',arms:[[-58,140,-34,206],[58,120,80,180]]}))}<path d="M40 320 L320 320 L334 340 L26 340Z" fill="#6a4a30"/><path d="M26 340 L334 340 L334 420 L26 420Z" fill="#4a3220"/><g transform="translate(200 318)"><rect x="-26" y="-22" width="52" height="24" rx="5" fill="#2a2a2e"/></g>
+  <g transform="translate(180 400)">${g60.isik(0,0,30,'#c8202a',.4)}<ellipse rx="12" ry="6" fill="#8f8a7e"/></g>${g55.vin(u,.4)}`}},
+ izle:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${otobg60(u,{bx:120,by:300,bs:.66}).replace('ERZURUM OTOGARI','AŞTİ · MERSİN PERONU')}${fig56(240,398,.42,{id:'yb',coat:'#3a3630',shirt:'#6a6258',pants:'#2a2824',arms:[[-56,140,-46,200],[56,140,60,200]],hand:'<g transform="translate(62 214)"><rect x="-22" y="-12" width="44" height="30" rx="5" fill="#2a2a2e"/></g>'})}<g opacity=".7">${fig56(90,398,.36,PL60({coat:'#2a3040',arms:[[-56,140,-46,200],[56,140,46,200]]}))}</g>${g55.vin(u,.5)}`}},
+ teslim:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#a8b0bc"/><rect y="0" width="360" height="200" fill="#c8ccd4"/>${ulus61(u)}<rect width="360" height="420" fill="#2a4ae0" class="s60pl" opacity=".3"/>${fig56(180,404,.5,{id:'yb',coat:'#3a3630',shirt:'#6a6258',pants:'#2a2824',arms:[[-40,140,-10,200],[40,140,10,200]]})}${g55.vin(u,.45)}${g60.lbl('ULUS · SABAH',1)}`}}
+}};
+const kor63=(u,o={})=>`<rect width="360" height="420" fill="#1a1c24"/><path d="M0 0 L140 140 L220 140 L360 0Z" fill="#22242e"/><path d="M0 420 L140 270 L220 270 L360 420Z" fill="#2a2a32"/><path d="M0 0 L140 140 L140 270 L0 420Z" fill="#262832"/><path d="M360 0 L220 140 L220 270 L360 420Z" fill="#22242c"/>${[0,1,2].map(k=>`<rect x="${20+k*34}" y="${70+k*24}" width="${26-k*6}" height="${170-k*40}" fill="#3a3430"/>`).join('')}
+ <g transform="translate(160 140)"><rect width="40" height="130" fill="#3a3430"/><rect x="6" y="10" width="28" height="44" fill="${o.isik?'#ffe0a0':'#2a2c34'}" ${o.isik?'class="s63lo"':''}/>${o.golge?`<g class="s63lo"><circle cx="16" cy="26" r="5" fill="#2a2018" opacity=".6"/><path d="M8 22 h16 l-2 -4 h-12Z" fill="#2a2018" opacity=".6"/><circle cx="26" cy="30" r="5" fill="#2a2018" opacity=".5"/></g>`:''}<rect x="10" y="62" width="20" height="8" fill="#c8c0ac"/></g>${o.isik?'<path class="s63lo" d="M160 270 L200 270 L260 420 L100 420Z" fill="#ffe0a0" opacity=".2"/>':''}`;
+SC11.ani17={t:['AKADEMİ · GECE','Gece koridoru'],sh:{
+ koridor:{full:1,fb:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${kor63(u,{isik:1})}${fig56(110,410,.5,PL60({coat:'#2a2c34',shirt:'#d8d2c4',arms:[[-56,140,-46,200],[56,140,46,200]]}))}${g55.vin(u,.55)}${g60.lbl('AKADEMİ · 00.40',1)}`}},
+ kapi:{full:1,fb:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#262832"/><g transform="translate(110 30)"><rect width="140" height="330" fill="#3a3430"/><rect x="18" y="24" width="104" height="150" fill="#ffe0a0"/><g><circle cx="52" cy="92" r="16" fill="#2a2018" opacity=".7"/><path d="M30 80 h44 l-6 -12 h-32Z" fill="#2a2018" opacity=".7"/><path d="M28 174 Q52 110 76 174" fill="#2a2018" opacity=".6"/><circle cx="92" cy="98" r="14" fill="#2a2018" opacity=".55"/><path d="M74 174 Q92 120 110 174" fill="#2a2018" opacity=".5"/></g><rect x="40" y="190" width="60" height="16" fill="#c8c0ac"/><text x="70" y="202" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#3a2a14">MİSAFİR ODASI</text><circle cx="124" cy="220" r="5" fill="#c9a66b"/></g><path d="M110 360 L250 360 L300 420 L60 420Z" fill="#ffe0a0" opacity=".12"/>${g55.vin(u,.55)}`}},
+ taylan:{full:1,fb:1,up:10,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<g filter="url(#${u}b6)">${kor63(u,{isik:1})}</g>${bust(180,262,1.28,Object.assign({},TY,{coat:'#2c3a52'}))}${g55.vin(u,.5)}`}},
+ sen:{full:1,fb:1,up:10,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<g filter="url(#${u}b6)">${kor63(u)}</g>${bust(180,262,1.28,PLB60({coat:'#2a2c34'}))}${g55.vin(u,.6)}`}}
+}};
+const dag63=(u,o={})=>`<defs><linearGradient id="${u}sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.ak?'#5a5a8a':'#8eb0c8'}"/><stop offset="1" stop-color="${o.ak?'#f0a870':'#e4e8e0'}"/></linearGradient></defs><rect width="360" height="420" fill="url(#${u}sk)"/>
+ <path d="M0 200 L60 120 L120 170 L200 90 L280 150 L360 110 L360 260 L0 260Z" fill="${o.ak?'#4a4a5a':'#5a7a6a'}"/><path d="M0 240 L80 170 L160 220 L250 160 L360 210 L360 300 L0 300Z" fill="${o.ak?'#3a4048':'#3e6a4e'}"/>
+ ${[...Array(18)].map((_,k)=>`<g transform="translate(${(k*23)%380} ${230+(k%4)*14})">${s48&&s48.pine?s48.pine(0,0,.8+(k%3)*.2,o.ak?'#2a3438':'#2a4e3a'):''}</g>`).join('')}
+ <g class="s63fg" opacity=".55"><ellipse cx="120" cy="250" rx="160" ry="18" fill="#fff"/><ellipse cx="300" cy="270" rx="140" ry="16" fill="#fff"/></g>`;
+SC11.bartin63={t:['BARTIN · KÜRE DAĞLARI','Ülkü\'nün Bartın\'ı'],sh:{
+ yol:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${dag63(u)}<path d="M0 340 Q180 300 360 330 L360 420 L0 420Z" fill="#4a4a50"/><path d="M0 370 Q180 330 360 360" stroke="#e8e0c0" stroke-width="3" stroke-dasharray="16 12" fill="none"/>
+  <g class="s63bs"><g transform="translate(0 340)"><rect x="0" y="-60" width="140" height="56" rx="8" fill="#e8e4dc"/><rect x="0" y="-26" width="140" height="10" fill="#2a6a8a"/>${[...Array(5)].map((_,k)=>`<rect x="${10+k*24}" y="-54" width="20" height="22" rx="2" fill="#a8c4d8"/>`).join('')}<g transform="translate(58 -42) scale(.3)">${FL47.hd('u',0,0,1)}</g><circle cx="26" cy="-2" r="10" fill="#141418"/><circle cx="114" cy="-2" r="10" fill="#141418"/></g></g>${g55.vin(u,.3)}${g60.lbl('KÜRE DAĞLARI · SABAH')}`}},
+ koy:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${dag63(u)}<rect y="300" width="360" height="120" fill="#7a8a5a"/>
+  <g transform="translate(110 320)"><rect x="0" y="-130" width="160" height="130" fill="#a8a094"/>${[...Array(8)].map((_,r)=>[...Array(6)].map((_,c)=>`<rect x="${(r%2)*12+c*26}" y="${-130+r*16}" width="24" height="14" fill="none" stroke="#8a8274" stroke-width="1.4"/>`).join('')).join('')}<path d="M-12 -130 L80 -182 L172 -130Z" fill="#6a4a3a"/><rect x="120" y="-176" width="16" height="34" fill="#7a6a5a"/>${[0,1,2].map(k=>`<circle cx="128" cy="-182" r="10" fill="#d8d8d8" class="s63sm" style="animation-delay:-${k*1.3}s"/>`).join('')}<rect x="20" y="-70" width="40" height="70" fill="#4a3424"/><rect x="90" y="-90" width="40" height="32" fill="#ffd890" opacity=".7"/><g transform="translate(40 -88)"><rect x="-34" y="-12" width="68" height="16" fill="#e8e0cc"/><text y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#3a2a14">TAŞ ATÖLYESİ</text></g></g>
+  ${fig56(300,404,.44,{id:'u',coat:'#3e5a46',shirt:'#d8d0bc',pants:'#2a2c30',arms:[[-56,100,-90,60],[56,140,46,200]]})}${g55.vin(u,.3)}`}},
+ atolye:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#5a5048"/>${[...Array(14)].map((_,r)=>[...Array(8)].map((_,c)=>`<rect x="${(r%2)*22+c*46}" y="${r*20}" width="44" height="18" fill="${(r+c)%3?'#6a6058':'#625850'}"/>`).join('')).join('')}<g transform="translate(250 40)"><rect width="70" height="90" fill="#c8d8e0" opacity=".8"/><path d="M35 0 v90 M0 45 h70" stroke="#3a3430" stroke-width="5"/></g><path d="M250 130 L320 130 L260 330 L120 330Z" fill="#fff6d8" opacity=".14"/>
+  <rect x="30" y="200" width="180" height="12" fill="#6a4a30"/><path d="M40 212 v80 M200 212 v80" stroke="#4a3220" stroke-width="6"/>${[[50,'#8a6a4a'],[70,'#5a5a5e'],[90,'#5a5a5e'],[110,'#8a6a4a'],[130,'#5a5a5e']].map(([x,c],k)=>`<g transform="translate(${x} 198) rotate(${k*8-16})"><rect x="-2" y="-30" width="4" height="30" fill="${c}"/><rect x="-5" y="-36" width="10" height="8" fill="#3a3a3e"/></g>`).join('')}
+  <g transform="translate(270 300)"><path d="M-40 0 L-36 -70 Q0 -90 36 -70 L40 0Z" fill="#a8a094"/><path d="M-24 -50 h48 M-20 -36 h40" stroke="#8a8274" stroke-width="3"/></g><rect y="330" width="360" height="90" fill="#4a4038"/>
+  <g class="s63ds" opacity=".5">${[...Array(16)].map((_,k)=>`<circle cx="${140+(k*31)%140}" cy="${100+(k*47)%200}" r="1.4" fill="#fff"/>`).join('')}</g>${g55.vin(u,.4)}`}},
+ levha:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}<rect width="360" height="420" fill="#5a5048"/>${g60.isik(180,180,170,'#fff2c8',.35)}<g transform="translate(180 190)"><rect x="-140" y="-80" width="280" height="160" rx="6" fill="#a8a094"/><rect x="-130" y="-70" width="260" height="140" rx="4" fill="none" stroke="#8a8274" stroke-width="3"/><text y="-6" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="#3e3a34" class="s63do">Taş yerinde</text><text y="28" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="#3e3a34" class="s63do">ağırdır.</text><path d="M-90 50 h180" stroke="#7a7268" stroke-width="2"/></g><path d="M40 420 Q90 340 130 290" stroke="#3e5a46" stroke-width="30" stroke-linecap="round" fill="none"/><ellipse cx="134" cy="284" rx="16" ry="12" fill="#dcae88"/>${g55.vin(u,.45)}`}},
+ ocak:{full:1,svg:()=>{const u='s63_'+(++S63N);return `${g60.defs(u)}${dag63(u,{ak:1})}<path d="M0 320 L120 300 L200 316 L360 296 L360 420 L0 420Z" fill="#7a7468"/><path d="M60 300 L70 280 L130 276 L140 300Z" fill="#8a847a"/>
+  ${fig56(150,404,.48,{id:'u',coat:'#3e5a46',shirt:'#d8d0bc',pants:'#2a2c30',legs:'sit',arms:[[-58,140,-36,210],[58,140,36,210]]})}<path d="M100 352 L200 352 L206 380 L94 380Z" fill="#9a948a"/>${fig56(254,412,.46,PL60({coat:'#2a3040',chest:'<path d="M-26 42 Q0 58 26 42 L24 56 Q0 70 -24 56Z" fill="#7a1f2a"/>',arms:[[-56,140,-46,200],[56,140,46,200]]}))}
+  ${g55.vin(u,.35)}${g60.lbl('TAŞ OCAĞI · AKŞAMÜSTÜ')}`}}
+}};
+try{['haber63','arifsec63','ani17','bartin63'].forEach(k=>SCD[k]=SC11[k])}catch(e){}
 
 /* ---- 11.32 · SESLER: yeni çizilen sahnelere ortam ve efekt ---- */
 try{Object.assign(SFX11,{
@@ -13984,6 +14051,121 @@ TRY11(()=>{const _d=dlg;dlg=function(lines,done,sc){try{const f=Array.isArray(li
  return _d.apply(this,arguments)}});
 
 try{Object.defineProperty(window,'SOY62F',{get(){try{return (S&&S.name)||''}catch(_){return ''}},configurable:true})}catch(e){}
+/* şablon iframe'i oyun durumunu okuyabilsin (S 'let' olduğu için parent.S görünmüyor) */
+try{Object.defineProperty(window,'SEX47',{get(){try{return S&&S.sex}catch(_){return ''}},configurable:true});Object.defineProperty(window,'FILM47',{get(){try{return !!(S&&S.flags&&S.flags.film)}catch(_){return false}},configurable:true})}catch(e){}
+
+/* ================= 11.86 · BARIŞ'IN SON HABERİ · ARİF'İN SEÇİMİ · TAYLAN'IN İLK İPUCU · ÜLKÜ'NÜN BARTIN'I · ANI ALBÜMÜ ================= */
+TRY11(()=>{
+ const anim=()=>{try{return typeof H10G==='object'&&H10G.on()&&typeof cin11==='function'}catch(_){return false}};
+ const run=(sc,L,next,bg)=>{if(anim())return cin11(sc,L,next);dlg(L.map(l=>[l[1],l[2]]),next,bg||'')};
+ const KB=t=>{try{return KB11(t)}catch(_){return t}};
+
+ /* ---------- 1 · Barış'ın son haberi ---------- */
+ const HP=[
+  'Mersin ve Ambarlı limanlarında son üç yılda kurulan on iki şirketin tek bir ortak adresi var: Çamlıbel 14/3. Kapıda tabela yok, zilin altında isim yok.',
+  'Şirketlerin ortakları arasında 1982\'de "kayıp" ilan edilen yedi ailenin çocukları görünüyor. Kâğıt üzerinde yaşıyorlar; hiçbiri bu limanlara ayak basmadı.',
+  'İhale dosyalarındaki imzaların altında aynı mürekkep lekesi var. Birileri aynı masada, aynı kalemle, başkalarının adına imza atıyor.',
+  'Bu yapıya içeride "Kuğu" diyorlar. Kuğu bir parkın adı değil; bir adamın kırk yıldır beslediği bir ağın adı.',
+  'Konteyner 14\'te bulduğum şey ne silah ne para: dosya. 1982\'den kalma, numaralandırılmış, bir arşivden çalınmış dosyalar.',
+  'Bu haberi kimin durduracağını biliyorum. O yüzden son cümleyi şimdiden yazıyorum: Bana değil, belgeye bakın.'];
+ window.HABER63P=HP;
+ const haberGoster=(i,next)=>{window.HABER63T=HP[i];run('haber63',[['sayfa','N',KB(`Arşivde Barış'ın taslağından bir sayfa daha. ${i+1}. paragraf.`)],['sayfa','B',HP[i]]],next,'')};
+ window.haber63=haberGoster;
+ const uygun=()=>{try{return S&&!S.end&&(S.anilar||[]).includes(5)&&(S.bh63||0)<HP.length}catch(_){return false}};
+ {const _sd=startDossier;startDossier=function(i){const a=arguments,t=this;try{if(ON11('hb63')&&i>0&&uygun()&&S._bh63d!==i){S._bh63d=i;const k=S.bh63=(S.bh63||0)+1;save();return haberGoster(k-1,()=>{toast(`Barış'ın son haberi · ${k}/${HP.length}`);_sd.apply(t,a)})}}catch(e){console.error(e)}return _sd.apply(t,a)}}
+ const SONH={imza:'Başkent Postası birinci sayfa: "Belgeye bakın." Altında tek bir isim: {kb}. On iki yıl geç, ama imzası yerinde.',ben:'Haber senin adınla çıktı. Herkes seni tebrik etti. Gece cüzdanındaki kupürü çıkarıp uzun uzun baktın.',yok:'Taslak arşivde, mutfak dolabının üstünde, un torbasının arkasında. Bazı haberler okunmak için değil, beklemek için yazılır.'};
+ window.haberSec63=function(next){ask11(KB('Barış\'ın son haberi'),'<p>Altı paragraf tamam. Taslak masanda. Ne yapacaksın?</p>',[['Barış\'ın imzasıyla yayınla','Başkent Postası'],['Kendi adınla yayınla',''],['Yayınlama, arşivde kalsın','']],j=>{const k=['imza','ben','yok'][j];S.flags.haber63=k;save();
+  window.HABER63A=k==='yok'?'':(k==='imza'?'Haber: '+KB('Barış'):'Haber: '+((S&&S.name)||''));
+  const L=[['kupur','N',KB(SONH[k].replace('{kb}','Barış'))]];if(k==='yok')L[0][0]='sayfa';window.HABER63T=HP[HP.length-1];run('haber63',L,next,'')})};
+ {const _e=end;end=function(){const a=arguments,t=this;try{if(ON11('hb63')&&S&&(S.bh63||0)>=HP.length&&!S.flags.haber63){return haberSec63(()=>{_e.apply(t,a);addLi()})}}catch(e){console.error(e)}const r=_e.apply(t,a);addLi();return r}}
+ function addLi(){try{const k=S&&S.flags&&S.flags.haber63;if(!k||!$('eL')||$('eL').querySelector('.hb63'))return;$('eL').insertAdjacentHTML('beforeend',`<li class="hb63">${T(KB(SONH[k].replace('{kb}','Barış')))}</li>`)}catch(_){}}
+
+ /* ---------- 2 · Arif'in seçimi ---------- */
+ const AG=()=>!!(S&&S.flags&&S.flags.arif54==='ag'&&(S.kay||[]).some(x=>x.id==='ar54'&&x.dur==='aktif'));
+ const KY=()=>(S.kay||[]).find(x=>x.id==='ar54');
+ const SEC=[['kir','N','Ulus, bir kıraathane. Arka masada Arif, yanında zayıf, kasketsiz bir adam: Nuri. Eski koğuştan.'],['kir','@Nuri','Bir çanta, Arif. Mersin\'e gidecek. Sorma, bakma; götür, bırak. Bana borcun var.'],['kir','@Ahmet Arif','Borcum Allah\'a Nuri. Sana değil.'],['tel','N','Bir saat sonra telefonun çalıyor. Arif kıraathanenin önünde, sokak lambasının altında.'],['tel','@Ahmet Arif','Söz vermiştim: yalan yok. Çantayı açmadım ama ne olduğunu biliyorum. Liman. Senin dosyan.'],['tel','@Ahmet Arif','Ne dersen o. Ama bil: ne seçersen birileri hatırlayacak.']];
+ const SONUC=[{t:'Reddetsin, sözünden dönmesin',d:'Arif\'in güveni artar · ağ onaylar',sh:'red',L:[['red','N','Arif çantayı masanın öbür ucuna itiyor. Nuri bir şey demeden kalkıyor.'],['red','N','Sabah kıraathanenin kapısında küçük bir taş duruyor. Ağ duydu; ağ onayladı.']],fx:y=>{if(y)y.sad=Math.min(100,(y.sad||60)+8);S.saibe=Math.max(0,(S.saibe||0)-6)}},
+  {t:'Götürsün, biz izleyelim',d:'Dosyana bir ipucu · ağ huzursuz olur',sh:'izle',L:[['izle','N','Çanta Mersin otobüsüne bindi; peşinden sen de. Adres defterine bir isim daha yazıldı: Çamlıbel 14/3.'],['izle','N','Ama o gece Ulus\'ta biri Arif\'e selam vermedi.']],fx:y=>{if(y)y.sad=Math.max(0,(y.sad||60)-4);S.saibe=(S.saibe||0)+8;S.flags.arifIz63=1;try{S.guv=(S.guv||0)+3;lim()}catch(_){}}},
+  {t:'Nuri\'yi teslim etsin',d:'Teşkilat güveni artar · Arif kırılır',sh:'teslim',L:[['teslim','N','Nuri\'yi sabah Ulus\'ta aldılar. Arif seni aramadı.'],['teslim','N','Üç gün sonra tek satırlık bir mesaj: "Kötünün iyisi de bir yere kadar."']],fx:y=>{if(y)y.sad=Math.max(0,(y.sad||60)-18);try{S.guv=(S.guv||0)+6;lim()}catch(_){}}}];
+ window.arifSec63=function(next){S.flags.arifsec63=1;save();run('arifsec63',SEC,()=>{ask11('Arif\'in seçimi','<p>Arif telefonda bekliyor.</p>',SONUC.map(o=>[o.t,o.d]),j=>{const o=SONUC[j];S.flags.arifsec63=j+1;try{o.fx(KY())}catch(e){console.error(e)}save();run('arifsec63',o.L,()=>{toast('Arif\'in seçimi: '+o.t);next&&next()},'')})},'')};
+ {const _d=dayStart;dayStart=function(){const r=_d.apply(this,arguments);TRY11(()=>{if(!ON11('as63')||!AG()||S.flags.arifsec63)return;const y=KY();if(!y||(S.day||0)-(y.son||0)<5||Math.random()<.5)return;let n=0;const dene=()=>{if(S.flags.arifsec63)return;if(document.querySelector('#h10ov,.o11,#dlgO.on,#cine.on')){if(++n<40)setTimeout(dene,1500);return}arifSec63(()=>{try{render()}catch(_){}})};setTimeout(dene,2400)});return r}}
+
+ /* ---------- 3 · Taylan'ın ilk ipucu (anı 17) ---------- */
+ if(!ANI9.some(a=>a.id===17))ANI9.push({id:17,sc:'akademi',age:24,t:'Gece koridoru',trig:['uyku','dosya'],gate:()=>MAIN9()>=5,
+  pan:[['Akademi · gece','Gece koridoru','Akademide üçüncü ay.','akademi']],
+  ln:[['N','Akademide üçüncü ay. Gece yarısı su içmeye kalkıyorsun. Koridorun sonunda bir kapının altından ışık sızıyor.'],['N','Kapının buzlu camında iki gölge. Biri şapkalı.'],['N','Kapı açılıyor. Taylan çıkıyor; ceketini ilikliyor.'],['@Taylan','Uyku tutmadı. Sen?'],['P','Ben de.'],['N','Taylan gülümsüyor ve yürüyor. Arkasında kapının ışığı sönüyor.']],
+  ic:'O kapının ardında kim vardı? Hiç sormadım.'});
+ {const SH=['koridor','kapi','kapi','taylan','sen','koridor'];const _ap=aniPlay;aniPlay=function(a,next,trig){if(a&&a.id===17&&anim()){S.anilar=S.anilar||[];if(!S.anilar.includes(17))S.anilar.push(17);S._aniAge=a.age;try{if(trig)bigMark9()}catch(_){}
+  return cin11('ani17',[...a.ln.map((l,i)=>[SH[i]||'koridor',l[0],l[1]]),['koridor','N','İç ses: '+a.ic]],()=>{S._aniAge=null;toast('Anı: '+a.t);save();next&&next()})}return _ap.apply(this,arguments)}}
+
+ /* ---------- 4 · Ülkü'nün Bartın'ı (izin günü) ---------- */
+ const BL=[['yol','N','Bartın\'dan Küre Dağları\'na kıvrılan bir yol. Otobüs boş; Ülkü alnını cama dayamış.'],['yol','@Ülkü','Çocukken bu virajları sayardım. Kırk iki. Dedem kırk üçüncüsünü kendi yaptığını söylerdi.'],
+  ['koy','N','Taş bir ev. Kapının yanında solmuş bir tabela: TAŞ ATÖLYESİ. Bacadan hâlâ biri duman çıkarıyor; komşu, her sabah yakıyormuş.'],['atolye','N','İçeride keskiler, tokmaklar, yarım kalmış taşlar. Kırk yıllık toz.'],
+  ['levha','N','Duvarda oyulmuş bir taş levha.'],['levha','@Ülkü','Her taşın altına bunu yazardı. Kimse okumasın diye; ama hep biri okurdu.'],
+  ['ocak','N','Akşamüstü, taş ocağının tepesi. Vadide sis.'],['ocak','@Ülkü','Dedem "Atkıyı doğru kişiye ver" demişti. Yeminde yanımda sen vardın. Gerisi basit.'],['ocak','N','Bir süre konuşmuyorsunuz. Sis vadiyi dolduruyor. Dönüş otobüsü yedide.']];
+ window.bartin63=function(next){S.flags.bartin63=1;save();run('bartin63',BL,()=>{S.ger=Math.max(0,(S.ger||0)-15);S.bond=(S.bond||0)+8;S.lastRest=true;S.noRest9=0;try{lim()}catch(_){}save();toast('Ülkü\'nün Bartın\'ı · gerginlik −15');next&&next()},'')};
+ {const _or=openRest;openRest=function(){const t=this,a=arguments;try{if(ON11('bt63')&&S&&S.flags.tasci&&!S.flags.bartin63&&!(S.hosp>0)&&!(DOS()&&DOS().tut)){
+   return dlg([{q:'İzin günü. Ülkü bir şey soruyor: "Bartın\'a gelir misin? Bir günlük."',ch:[['Ülkü\'yle Bartın\'a git',()=>{S._bt63=1;return []},'Gerginlik −15 · Ülkü\'yle bağ'],['Başka zaman',()=>{S._bt63=0;return []},'Başka bir izin planı']]}],()=>{const g=S._bt63;delete S._bt63;if(g)return bartin63(()=>endTurn());return _or.apply(t,a)},'ev')}}catch(e){console.error(e)}return _or.apply(t,a)}}
+
+ /* ---------- ayarlar ve yönetici ---------- */
+ TRY11(()=>{[['hb63','Barış\'ın son haberi'],['as63','Arif\'in seçimi'],['bt63','Ülkü\'nün Bartın\'ı']].forEach(x=>{if(typeof K11N!=='undefined'&&!K11N.some(y=>y[0]===x[0]))K11N.push(x)})});
+ [['hb63a','Barış\'ın son haberi · paragraf'],['hb63s','Barış\'ın son haberi · yayın seçimi'],['as63','Arif\'in seçimi'],['an17','Anı · Gece koridoru (Taylan)'],['bt63','Ülkü\'nün Bartın\'ı']].forEach(x=>ADMC11.push(x));
+ const _a=admCin11;admCin11=function(k){const bk=()=>setTimeout(admPanel9,200);
+  if(k==='hb63a')return haberGoster(Math.min(HP.length-1,S.bh63||0),bk);
+  if(k==='hb63s'){const o=S.flags.haber63;delete S.flags.haber63;return haberSec63(()=>{if(o)S.flags.haber63=o;bk()})}
+  if(k==='as63')return arifSec63(bk);
+  if(k==='an17')return aniPlay(ANI9.find(x=>x.id===17),bk,null);
+  if(k==='bt63')return bartin63(bk);
+  return _a.apply(this,arguments)};
+});
+
+/* ================= ANI ALBÜMÜ (ana menü) ================= */
+TRY11(()=>{
+ document.head.insertAdjacentHTML('beforeend',`<style id="alb63css">
+#albS .wrap{padding:12px 14px 40px}#albS .alb-k{display:flex;gap:8px;margin:6px 0 14px}#albS .alb-k input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #3a3e48;background:#141820;color:#efe6d0;font:14px "IBM Plex Sans",sans-serif}#albS .alb-k button{padding:10px 14px;border-radius:10px;border:0;background:#c9a66b;color:#1a1410;font-weight:700}
+#albS h3{font:700 11px "IBM Plex Mono",monospace;letter-spacing:2px;color:#c9a66b;margin:18px 0 8px}
+#albS .g63{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#albS .c63{position:relative;text-align:left;padding:12px;border-radius:12px;border:1px solid #3a3226;background:linear-gradient(160deg,#2a2218,#17130e);color:#efe6d0;min-height:84px;box-shadow:0 4px 12px #0006}
+#albS .c63 b{display:block;font:600 14px "IBM Plex Sans",sans-serif;margin-bottom:4px}#albS .c63 small{font:11px "IBM Plex Mono",monospace;color:#b8a888}
+#albS .c63.k{opacity:.45;filter:grayscale(1)}#albS .c63.k::after{content:"🔒";position:absolute;right:10px;top:8px}
+#albS .ust{font:13px "IBM Plex Sans",sans-serif;color:#c8bca4;line-height:1.4}</style>`);
+ const sec=document.createElement('section');sec.className='scr';sec.id='albS';sec.innerHTML='<div class="bar0"><button id="alb63b" aria-label="Geri">←</button><h2>Anı albümü</h2></div><div class="wrap" id="albW"></div>';document.body.appendChild(sec);
+ const ack=()=>{try{return localStorage.getItem('hb_alb_all')==='1'}catch(_){return false}};
+ const kayit=()=>store.get(SAVE);
+ const SAH=[
+  ['tb','Mezuniyet tebriği','Akademi',x=>x&&x.d>=1,()=>tebrik58],
+  ['gok','Bu rengi tanıyorum','Sahaf · atkı',x=>x&&x.flags&&x.flags.tasci,()=>gokOld9],
+  ['ar54','Ahmet Arif','Sahaf · üçüncü ziyaret',x=>x&&x.flags&&x.flags.arif54,()=>arif54],
+  ['ar56','Arif\'le bir gün','Hacı Bayram',x=>x&&x.flags&&x.flags.ar56s,()=>n=>arifIzin56('cami',n)],
+  ['ar56k','Kütüphanede sınav','Siyaset bilimi',x=>x&&x.flags&&(x.flags.ar56d||0)>=1,()=>n=>arifIzin56('kutup',n)],
+  ['ar56m','Arif\'in mezuniyeti','Haziran',x=>x&&x.flags&&x.flags.ar56m,()=>n=>arifIzin56('mezun',n)],
+  ['as','Arif\'in seçimi','Ulus · kıraathane',x=>x&&x.flags&&x.flags.arifsec63,()=>arifSec63],
+  ['bt','Ülkü\'nün Bartın\'ı','Küre Dağları',x=>x&&x.flags&&x.flags.bartin63,()=>bartin63],
+  ['hb','Barış\'ın son haberi','Taslak',x=>x&&(x.bh63||0)>0,()=>n=>{const k=ack()?HABER63P.length:Math.max(1,(kayit()||{}).bh63||1);let i=0;const nx=()=>{if(i>=k)return n();haber63(i++,nx)};nx()}],
+  ['gk','Gökhun Bey\'in hesabı','Kuğulu Park',x=>x&&x.flags&&x.flags.gkInfaz53,()=>n=>{window.__alb63=n;admCin11('gk53')}]];
+ const sandbox=(fn)=>{const raw=localStorage.getItem(SAVE),prev=S;let x=kayit();
+  if(!x){x=newGame({name:'Ortak',sex:'e',orig:'polis',dif:'orta'});x.cover=mkCover();x.kAd9='Barış';x.team=['ulku']}
+  S=JSON.parse(JSON.stringify(x));S.end=null;
+  const geri=()=>{try{if(raw===null)localStorage.removeItem(SAVE);else localStorage.setItem(SAVE,raw)}catch(_){}S=prev;window.__alb63=null;
+   document.querySelectorAll('#h10ov,.o11').forEach(e=>e.remove());try{$('dlgO').classList.remove('on','ani9');$('cine').classList.remove('on')}catch(_){}show('albS');ciz()};
+  try{fn(geri)}catch(e){console.error(e);geri()}};
+ {const _p=admPanel9;admPanel9=function(){if(window.__alb63){const n=window.__alb63;window.__alb63=null;return n()}return _p.apply(this,arguments)}}
+ function ciz(){const x=kayit(),hep=ack(),an=(x&&x.anilar)||[];
+  const kart=(on,id,t,s)=>`<button class="c63${on?'':' k'}" data-${id}><b>${t}</b><small>${s}</small></button>`;
+  $('albW').innerHTML=`<p class="ust">${x?`Kayıt: <b>${x.name}</b>. Gördüğün anılar ve sahneler açık.`:'Henüz kayıtlı bir oyun yok. Anılar oyunda gördükçe açılır.'} Yeniden izlemek kaydını değiştirmez.</p>
+   <div class="alb-k"><input id="alb63k" placeholder="Kod" autocomplete="off" autocapitalize="off"><button id="alb63ok">${hep?'Kilitle':'Hepsini aç'}</button></div>
+   <h3>ANILAR</h3><div class="g63">${ANI9.slice().sort((p,q)=>(p.age||0)-(q.age||0)).map(a=>kart(hep||an.includes(a.id),'a="'+a.id+'"',T(KB11(a.t)),a.age?`${a.age} yaş`:'')).join('')}</div>
+   <h3>SAHNELER</h3><div class="g63">${SAH.map(s=>kart(hep||!!s[3](x),'s="'+s[0]+'"',T(KB11(s[1])),s[2])).join('')}</div>`;
+  $('alb63ok').onclick=()=>{const v=($('alb63k').value||'').trim().toLocaleLowerCase('tr');if(hep){localStorage.removeItem('hb_alb_all');toast('Albüm kayda göre');ciz();return}
+   if(v==='alp'){localStorage.setItem('hb_alb_all','1');toast('Bütün anılar ve sahneler açıldı');ciz()}else toast('Kod yanlış')};
+  $('albW').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.classList.contains('k'))return toast('Bu anı henüz açılmadı');const a=ANI9.find(z=>z.id===+b.dataset.a);sandbox(g=>aniPlay(a,g,null))});
+  $('albW').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(b.classList.contains('k'))return toast('Bu sahne henüz açılmadı');const s=SAH.find(z=>z[0]===b.dataset.s);sandbox(g=>s[4]()(g))});}
+ window.albumAc63=()=>{ciz();show('albS')};
+ $('alb63b').onclick=()=>menu();
+ const ach=$('bAch');if(ach&&!$('bAlb')){const b=document.createElement('button');b.className='mb ghost';b.id='bAlb';b.innerHTML='Anı albümü<small>Gördüğün anılar ve sahneler</small>';b.onclick=()=>albumAc63();ach.after(b)}
+ ADMC11.push(['alb63','Ana menü · Anı albümü']);
+ const _a=admCin11;admCin11=function(k){if(k==='alb63'){const st=S;albumAc63();return}return _a.apply(this,arguments)};
+});
 
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
