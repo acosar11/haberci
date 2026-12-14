@@ -9954,6 +9954,135 @@ SC11.murekkep64={t:['ULUS · SAHAF','Mürekkep nerede?'],sh:{
 try{SCD.murekkep64=SC11.murekkep64}catch(e){}
 try{window.SCDX=SCD}catch(e){}
 
+/* ---- 11.89 · ses kütüphanesi (ana sayfa ve sahne motoru ortak) ---- */
+function SESLIB65(getA,on){let MG=null;const A=()=>{const r=getA();if(!r)return null;MG=r[1];return r[0]};
+ let NB=null;const nb=a=>{if(NB&&NB.sampleRate===a.sampleRate)return NB;NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NB.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.97*b+.03*w;d[i]=w*.6+b*3}return NB};
+ /* gürültü: d sn, f frekans, v ses, o:{t:filtre,q,at,rel,dl,to:f sonu} */
+ const N=(d,f,v,o={})=>{const a=A();if(!a)return;const t=a.currentTime+(o.dl||0),s=a.createBufferSource();s.buffer=nb(a);s.loop=true;const fl=a.createBiquadFilter();fl.type=o.t||'bandpass';fl.frequency.setValueAtTime(f,t);if(o.to)fl.frequency.linearRampToValueAtTime(o.to,t+d);fl.Q.value=o.q||.8;const g=a.createGain(),at=o.at||.01,rel=o.rel||Math.min(.3,d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,d-rel));g.gain.linearRampToValueAtTime(0,t+d);s.connect(fl).connect(g).connect(MG);s.start(t,Math.random()*1.5);s.stop(t+d+.05)};
+ /* ton: f, d, v, o:{t:tip,at,dl,to,lp} */
+ const T=(f,d,v,o={})=>{const a=A();if(!a)return;const t=a.currentTime+(o.dl||0),x=a.createOscillator(),g=a.createGain();x.type=o.t||'sine';x.frequency.setValueAtTime(f,t);if(o.to)x.frequency.exponentialRampToValueAtTime(o.to,t+d);const at=o.at||.005;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=x.connect(g);if(o.lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;g.connect(l);n=l}n.connect(MG);x.start(t);x.stop(t+d+.05)};
+ const R=(a,b)=>a+Math.random()*(b-a),ch=p=>Math.random()<p;
+
+ /* ---------- tek seferlik efektler ---------- */
+ const FX={
+  adim:(n=4,y=0)=>{for(let i=0;i<n;i++){N(.07,R(260,420),.09,{dl:y+i*R(.48,.56),t:'lowpass'});N(.04,R(1800,2600),.02,{dl:y+i*.52+.02})}},
+  kapi:()=>{N(.5,R(500,700),.03,{at:.2,to:900,q:6});T(110,.25,.08,{t:'triangle',dl:.55,lp:500});N(.12,300,.1,{dl:.55,t:'lowpass'})},
+  kapiCan:()=>{[2093,2637,3136].forEach((f,i)=>T(f*R(.99,1.01),1.4,.025,{dl:i*.06}));FX.kapi()},
+  vur:()=>{[0,.22,.44].forEach(d=>{N(.06,180,.16,{dl:d,t:'lowpass'});T(90,.08,.05,{dl:d,t:'triangle'})})},
+  kagit:()=>{N(.35,R(1500,2500),.06,{at:.05,to:5200,q:.7});N(.2,3000,.03,{dl:.3,to:1800})},
+  sayfa:()=>{N(.28,R(2000,2800),.05,{at:.08,to:6000,q:.6})},
+  bardak:()=>{const f=R(2600,3000);T(f,.5,.03);T(f*1.51,.35,.015);N(.03,5000,.03,{t:'highpass'})},
+  kasik:()=>{T(R(3400,3800),.25,.02);T(R(5200,5600),.18,.01,{dl:.12})},
+  daktilo:(n=14)=>{let d=0;for(let i=0;i<n;i++){d+=R(.07,.16);N(.025,R(2400,3600),.07,{dl:d,t:'highpass'});T(R(150,200),.03,.03,{dl:d,t:'square',lp:600})}T(1900,.5,.025,{dl:d+.2})},
+  makas:()=>{[0,.18].forEach(d=>{N(.06,4200,.06,{dl:d,q:3});T(2400,.05,.02,{dl:d,t:'square',lp:4000})})},
+  kalem:()=>{for(let i=0;i<6;i++)N(R(.08,.18),R(3500,5000),.025,{dl:i*.2,q:2})},
+  telTit:()=>{for(let i=0;i<3;i++)T(140,.35,.05,{dl:i*.55,t:'sawtooth',lp:260})},
+  telEski:()=>{[0,1].forEach(k=>{for(let i=0;i<4;i++){T(1046,.08,.03,{dl:k*1.3+i*.12});T(1318,.08,.03,{dl:k*1.3+i*.12+.06})}})},
+  deklansor:()=>{N(.04,3000,.1,{q:2});N(.05,1600,.07,{dl:.07,q:2})},
+  alkis:(d=2.2)=>{const a=A();if(!a)return;for(let i=0;i<d*30;i++)N(.03,R(1200,3000),R(.01,.035),{dl:R(0,d),q:1.5})},
+  araba:()=>{N(.15,200,.12,{t:'lowpass'});T(48,1.6,.06,{t:'sawtooth',dl:.6,to:70,lp:220,at:.2});N(1.6,180,.06,{dl:.6,t:'lowpass',at:.3})},
+  otobusKalk:()=>{N(.5,R(2000,2600),.05,{at:.02,to:900,q:.6});T(42,2.6,.08,{t:'sawtooth',dl:.4,to:85,lp:240,at:.4});N(2.6,240,.07,{dl:.4,t:'lowpass',at:.5,to:420})},
+  korna:()=>{T(330,.5,.03,{t:'sawtooth',lp:900,dl:.1});T(415,.5,.02,{t:'sawtooth',lp:900,dl:.1})},
+  gemi:()=>{T(98,2.2,.05,{t:'sawtooth',lp:300,at:.4});T(147,2.2,.025,{t:'sawtooth',lp:300,at:.4})},
+  martı:()=>{[0,.35,.6].forEach(d=>T(R(1500,1800),.22,.015,{dl:d,to:R(900,1100),t:'triangle'}))},
+  kus:()=>{const n=Math.floor(R(2,5)),b=R(2800,4200);for(let i=0;i<n;i++)T(b*R(.9,1.15),.07,.012,{dl:i*R(.09,.15),to:b*R(.7,1.3)})},
+  guvercin:()=>{[0,.45].forEach(d=>T(R(380,420),.35,.025,{dl:d,to:R(330,360),at:.08}))},
+  kanat:()=>{for(let i=0;i<6;i++)N(.07,R(500,900),.06,{dl:i*.11})},
+  su:()=>{N(.4,700,.06,{at:.02,to:300,t:'lowpass'});T(R(600,900),.12,.015,{dl:.15,to:300})},
+  ates:()=>{N(2.4,500,.05,{at:.6,t:'lowpass'});for(let i=0;i<10;i++)N(.02,R(2500,4500),R(.03,.07),{dl:R(0,2.3),q:3})},
+  cizz:()=>{N(2.2,6000,.035,{t:'highpass',at:.5,rel:.6})},
+  keski:(n=5)=>{for(let i=0;i<n;i++){T(R(1700,2300),.12,.04,{dl:i*.42,t:'triangle'});N(.04,3500,.06,{dl:i*.42,q:3})}},
+  kedi:()=>{T(620,.5,.025,{t:'sawtooth',to:420,lp:1800,at:.08});T(930,.45,.012,{t:'triangle',to:640,at:.08})},
+  kalp:(n=4)=>{for(let i=0;i<n;i++){T(55,.14,.12,{dl:i*.9,t:'sine'});T(48,.12,.08,{dl:i*.9+.22,t:'sine'})}},
+  metal:()=>{T(220,.9,.05,{t:'square',lp:900});T(331,.7,.03,{t:'square',lp:900});N(.2,800,.12,{t:'lowpass'})},
+  ruzgarSert:()=>{N(2.6,420,.07,{at:.8,to:700,q:1.2})},
+  zar:()=>{for(let i=0;i<4;i++)N(.025,R(2000,3000),.08,{dl:i*R(.06,.1),q:4})},
+  tepsi:()=>{T(1180,.4,.02,{t:'triangle'});N(.1,900,.06)},
+  bayrak:()=>{for(let i=0;i<8;i++)N(.12,R(300,600),.04,{dl:i*R(.18,.26)})},
+  cay:()=>{N(1.8,R(2600,3200),.015,{at:.6,q:4})},
+  kitapKapa:()=>{N(.08,400,.14,{t:'lowpass'});N(.15,1500,.03,{dl:.02})},
+  ring:()=>{if(typeof SFX11!=='undefined'&&SFX11.ring)return SFX11.ring();[0,1,2].forEach(k=>{T(440,.35,.06,{dl:k*1.4});T(480,.35,.06,{dl:k*1.4+.38})})}
+ };
+ /* ---------- ortam döngüleri (her 1,6 sn bir parça; yumuşak geçiş) ---------- */
+ const BED={
+  oda:()=>{T(R(58,61),2.2,.012,{at:.6});if(ch(.35))N(.04,R(2500,3200),.03,{dl:R(0,1.5)})},
+  saat:()=>{T(58,2.2,.008,{at:.6});[0,.8].forEach(d=>N(.02,3200,.05,{dl:d}))},
+  koridor:()=>{T(100,2.2,.008,{t:'sawtooth',lp:400,at:.6});T(120,2.2,.005,{at:.6});if(ch(.15))N(.03,3000,.02)},
+  hastane:()=>{T(60,2.2,.008,{at:.6});if(ch(.5))T(1000,.1,.018,{dl:.4})},
+  gece:()=>{N(2.3,R(260,360),.025,{at:.7,rel:.8});if(ch(.18))N(1.6,R(500,800),.02,{at:.6,to:300})},
+  sokak:()=>{N(2.3,420,.035,{at:.7,rel:.8,t:'lowpass'});if(ch(.3))N(1.4,R(600,900),.025,{at:.5,to:350});if(ch(.12))FX.adim(2,R(0,1))},
+  kalabalik:()=>{for(let i=0;i<3;i++)N(2.2,R(380,900),.02,{at:.6,rel:.7,q:2.5,dl:R(0,.3)});if(ch(.15))FX.bardak()},
+  salon:()=>{for(let i=0;i<3;i++)N(2.2,R(300,700),.016,{at:.7,rel:.7,q:2,dl:R(0,.3)});N(2.2,180,.012,{at:.7,t:'lowpass'})},
+  kebap:()=>{BED.kalabalik();N(2.2,6500,.012,{t:'highpass',at:.6,rel:.6});if(ch(.25))FX.kasik()},
+  cayocak:()=>{BED.kalabalik();if(ch(.35))FX.bardak();if(ch(.15))FX.cay()},
+  kiraathane:()=>{BED.kalabalik();if(ch(.3))FX.zar();if(ch(.25))FX.bardak()},
+  kantin:()=>{BED.kalabalik();if(ch(.3))FX.tepsi()},
+  kogus:()=>{T(55,2.2,.01,{at:.6});if(ch(.25))N(.05,R(600,900),.03,{dl:R(0,1.4),t:'lowpass'});if(ch(.1))T(R(700,900),.05,.01,{dl:1})},
+  sahaf:()=>{T(59,2.2,.006,{at:.6});[0,.8].forEach(d=>N(.018,2800,.035,{dl:d}));if(ch(.12))FX.sayfa()},
+  kutup:()=>{T(59,2.2,.006,{at:.6});if(ch(.2))FX.sayfa();if(ch(.08))N(.05,400,.05,{t:'lowpass',dl:1})},
+  buro:()=>{BED.oda();if(ch(.4))FX.daktilo(Math.floor(R(3,7)))},
+  otogar:()=>{T(R(40,44),2.3,.03,{t:'sawtooth',lp:200,at:.7,rel:.8});N(2.3,300,.025,{at:.7,t:'lowpass'});BED.kalabalik();if(ch(.08))FX.korna()},
+  otopark:()=>{N(2.3,250,.02,{at:.7,t:'lowpass'});if(ch(.35))T(R(1400,2000),.3,.01,{dl:R(0,1.4)});if(ch(.1))FX.adim(2,.4)},
+  araba:()=>{T(R(52,56),2.3,.035,{t:'sawtooth',lp:180,at:.6,rel:.7});N(2.3,320,.04,{at:.6,rel:.7,t:'lowpass'})},
+  park:()=>{N(2.3,500,.012,{at:.7,rel:.8});if(ch(.55))FX.kus();if(ch(.1))FX.su()},
+  safak:()=>{N(2.3,320,.015,{at:.7,rel:.8});if(ch(.35))FX.kus()},
+  cami:()=>{N(2.3,450,.014,{at:.7,rel:.8});if(ch(.4))FX.guvercin();if(ch(.1))FX.kanat()},
+  kar:()=>{N(2.3,R(240,320),.04,{at:.7,rel:.8,q:1.2,to:R(300,500)});N(2.3,R(900,1300),.008,{at:.7,rel:.8})},
+  ruzgar:()=>{N(2.3,R(380,520),.04,{at:.7,rel:.8,q:1.4,to:R(500,800)})},
+  liman:()=>{N(2.3,500,.04,{at:.9,rel:.9,t:'lowpass',to:900});if(ch(.2))FX.martı();if(ch(.06))FX.gemi()},
+  koy:()=>{N(2.3,400,.014,{at:.7,rel:.8});if(ch(.45))FX.kus();if(ch(.08))T(R(500,600),.15,.012,{t:'triangle',dl:1})},
+  atolye:()=>{BED.koy();if(ch(.3))N(1.2,R(500,700),.02,{at:.2})},
+  pazar:()=>{BED.kalabalik();if(ch(.25))T(R(1700,2200),.2,.015,{t:'triangle',dl:R(0,1.3)});if(ch(.15))FX.adim(2)}
+ };
+ let cur=null,iv=null,last=0;
+ const stop=()=>{if(iv)clearInterval(iv);iv=null;cur=null};
+ const bed=k=>{last=Date.now();if(!k||k===cur)return;stop();if(!BED[k]||!on())return;cur=k;const f=()=>{if(Date.now()-last>45000||!on())return stop();try{BED[k]()}catch(_){}};f();iv=setInterval(f,1600)};
+ return {N,T,FX,BED,bed,stop,R,touch:()=>{last=Date.now()},cur:()=>cur}}
+
+/* ---- 11.89 · SESLER: anılar ve ara sahneler için ortam döngüleri ve çekim efektleri ---- */
+try{(function(){
+ const P=()=>{try{return window.parent}catch(_){return null}};
+ const on=()=>{try{const p=P();if(p&&p.SES65&&!p.SES65())return false}catch(_){}return true};
+ const vol=()=>{try{const p=P();return p&&p.AV65?Math.max(0,Math.min(1.5,p.AV65())):1}catch(_){return 1}};
+ let MG=null;const L=SESLIB65(()=>{if(!on())return null;const a=ac();if(!a)return null;if(!MG||MG.context!==a){MG=a.createGain();MG.connect(a.destination)}MG.gain.value=.9*vol();return [a,MG]},on);const {FX,bed,stop}=L;
+ window.BED65=bed;window.STOP65=stop;window.FX65=FX;
+ document.addEventListener('pointerdown',()=>L.touch(),true);
+
+ /* ---------- sahne → çekim eşlemesi: [ortam, efekt] ---------- */
+ const M={
+  mez:{_:'salon',dis:['bayrak','bayrak'],salon:['salon'],belge:[0,'kagit'],kapi:[0,'kapi'],cikis:['sokak','adim']},
+  atk:{_:'hastane',kapi:[0,'kapi'],mektup:[0,'kagit'],atki:[0,'sayfa']},
+  muh:{_:'gece',p:[0,'adim']},
+  gok:{_:'sahaf'},
+  tasdus:{_:'safak',kapi:[0,'adim']},
+  kar1:{_:'kar'},
+  gok2:{_:'sahaf',sahaf:['sahaf'],atki:[0,'sayfa'],kedi:[0,'kedi'],kapi:[0,'kapiCan'],sokak:['sokak'],cam:['sokak'],fr:['sokak'],araba:['sokak','araba'],cay:['cayocak','bardak']},
+  son53:{_:'park',kugu:[0,'kanat'],kitap:[0,'sayfa'],git:[0,'adim'],ayril:[0,'adim'],savci:[0,'araba']},
+  arif54:{_:'sahaf',gir:['sahaf','kapiCan'],kantin:['kantin','tepsi'],cikis:['koridor','adim'],merdiven:['koridor','adim'],kogus:['kogus'],yardim:['kogus'],tahliye:['sokak','metal'],parola:['sahaf'],diploma:['sahaf','kagit']},
+  arif56:{_:'sokak',cami:['cami','guvercin'],kutup:['kutup','sayfa'],yuruyus:['sokak','adim'],mezun:['salon','alkis']},
+  tebrik58:{_:'salon',salon:['salon','alkis'],masa:[0,'bardak']},
+  ani5:{_:'otogar',peron:['otogar','korna'],cam:['otogar','otobusKalk']},
+  ani14:{_:'oda',yurt:['oda'],kupur:[0,'makas'],corba:[0,'kasik'],asti:['otogar','korna']},
+  ani15:{_:'sokak',telefon:['oda','telEski'],bayi:['sokak'],gazete:[0,'kagit'],koridor:['buro','daktilo']},
+  ani6:{_:'saat',kapi:['saat','vur'],kagit:[0,'kalp']},
+  ani8:{_:'kebap',keb:['kebap','cizz'],masa:[0,'bardak'],tel:[0,'telTit'],ocak:['kebap','ates']},
+  ani9:{_:'saat',komodin:['saat','ring'],sabah:['safak'],otopark:['otopark','adim'],sen:[0,'kalp']},
+  ani12:{_:'kar',kalabalik:['kar'],kapi:[0,'kapi'],kar:['kar','ruzgarSert']},
+  ani16:{_:'liman',liman:['liman','martı'],defter:['oda','kalem'],telefon:['oda','ring']},
+  tutanak61:{_:'park',kagit:[0,'kagit']},
+  haber63:{_:'buro',sayfa:['buro','daktilo'],kupur:[0,'makas']},
+  arifsec63:{_:'kiraathane',tel:[0,'telTit'],teslim:[0,'kagit']},
+  ani17:{_:'koridor',koridor:['koridor','adim'],kapi:[0,'kapi']},
+  bartin63:{_:'koy',yol:['araba'],koy:['koy','kus'],atolye:['atolye','keski'],ocak:['koy','ates']},
+  murekkep64:{_:'sahaf',sahaf:['sahaf'],kale:['ruzgar','ruzgarSert'],cikrik:['pazar','keski'],hal:['pazar'],simit:['pazar'],kedi:[0,'kedi'],donus:['sahaf','kapiCan']}
+ };
+ const D=window.SCDX||SCD;
+ Object.keys(M).forEach(sc=>{const S=D[sc];if(!S||!S.sh)return;const m=M[sc];Object.keys(S.sh).forEach(k=>{const sh=S.sh[k],e=m[k]||[],old=sh.sfx;sh.sfx=function(){try{bed(e[0]||m._)}catch(_){}try{if(e[1]&&FX[e[1]])FX[e[1]]();else if(old)old.apply(this,arguments)}catch(_){}}})});
+ /* bitince ortam sussun */
+ const wrap=()=>{if(!window.H10||window.H10._s65)return setTimeout(wrap,200);const st=window.H10.start;window.H10.start=function(kind,o,cb){stop();return st.call(this,kind,o,function(){stop();return cb&&cb.apply(this,arguments)})};window.H10._s65=1};setTimeout(wrap,0);
+ window.addEventListener('pagehide',stop);
+})()}catch(e){console.error(e)}
+
 /* ---- 11.32 · SESLER: yeni çizilen sahnelere ortam ve efekt ---- */
 try{Object.assign(SFX11,{
  piano:()=>{const sc=[262,311,349,392,466,523];let t=0;for(let k=0;k<6;k++){const f=sc[Math.floor(Math.random()*sc.length)];setTimeout(()=>{tone(f,.9,.018,'triangle');tone(f*2,.5,.006,'sine')},t);t+=380+Math.random()*420}},
@@ -13884,6 +14013,148 @@ TRY11(()=>{
  N.forEach(n=>{if(!ACH.some(x=>x[0]===n[0]))ACH.push(n)});
  const chk=()=>{try{checkAch()}catch(_){}};
  ['murekkep64','bant64','haberSec63','bartin63','arifSec63'].forEach(f=>{const o=window[f];if(typeof o!=='function')return;window[f]=function(){const a=[...arguments];const i=a.findIndex(x=>typeof x==='function');if(i>=0){const n=a[i];a[i]=function(){chk();return n.apply(this,arguments)}}else setTimeout(chk,4000);return o.apply(this,a)}});
+});
+
+/* ---- 11.89 · ses kütüphanesi (ana sayfa ve sahne motoru ortak) ---- */
+function SESLIB65(getA,on){let MG=null;const A=()=>{const r=getA();if(!r)return null;MG=r[1];return r[0]};
+ let NB=null;const nb=a=>{if(NB&&NB.sampleRate===a.sampleRate)return NB;NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=NB.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.97*b+.03*w;d[i]=w*.6+b*3}return NB};
+ /* gürültü: d sn, f frekans, v ses, o:{t:filtre,q,at,rel,dl,to:f sonu} */
+ const N=(d,f,v,o={})=>{const a=A();if(!a)return;const t=a.currentTime+(o.dl||0),s=a.createBufferSource();s.buffer=nb(a);s.loop=true;const fl=a.createBiquadFilter();fl.type=o.t||'bandpass';fl.frequency.setValueAtTime(f,t);if(o.to)fl.frequency.linearRampToValueAtTime(o.to,t+d);fl.Q.value=o.q||.8;const g=a.createGain(),at=o.at||.01,rel=o.rel||Math.min(.3,d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,d-rel));g.gain.linearRampToValueAtTime(0,t+d);s.connect(fl).connect(g).connect(MG);s.start(t,Math.random()*1.5);s.stop(t+d+.05)};
+ /* ton: f, d, v, o:{t:tip,at,dl,to,lp} */
+ const T=(f,d,v,o={})=>{const a=A();if(!a)return;const t=a.currentTime+(o.dl||0),x=a.createOscillator(),g=a.createGain();x.type=o.t||'sine';x.frequency.setValueAtTime(f,t);if(o.to)x.frequency.exponentialRampToValueAtTime(o.to,t+d);const at=o.at||.005;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+d);let n=x.connect(g);if(o.lp){const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=o.lp;g.connect(l);n=l}n.connect(MG);x.start(t);x.stop(t+d+.05)};
+ const R=(a,b)=>a+Math.random()*(b-a),ch=p=>Math.random()<p;
+
+ /* ---------- tek seferlik efektler ---------- */
+ const FX={
+  adim:(n=4,y=0)=>{for(let i=0;i<n;i++){N(.07,R(260,420),.09,{dl:y+i*R(.48,.56),t:'lowpass'});N(.04,R(1800,2600),.02,{dl:y+i*.52+.02})}},
+  kapi:()=>{N(.5,R(500,700),.03,{at:.2,to:900,q:6});T(110,.25,.08,{t:'triangle',dl:.55,lp:500});N(.12,300,.1,{dl:.55,t:'lowpass'})},
+  kapiCan:()=>{[2093,2637,3136].forEach((f,i)=>T(f*R(.99,1.01),1.4,.025,{dl:i*.06}));FX.kapi()},
+  vur:()=>{[0,.22,.44].forEach(d=>{N(.06,180,.16,{dl:d,t:'lowpass'});T(90,.08,.05,{dl:d,t:'triangle'})})},
+  kagit:()=>{N(.35,R(1500,2500),.06,{at:.05,to:5200,q:.7});N(.2,3000,.03,{dl:.3,to:1800})},
+  sayfa:()=>{N(.28,R(2000,2800),.05,{at:.08,to:6000,q:.6})},
+  bardak:()=>{const f=R(2600,3000);T(f,.5,.03);T(f*1.51,.35,.015);N(.03,5000,.03,{t:'highpass'})},
+  kasik:()=>{T(R(3400,3800),.25,.02);T(R(5200,5600),.18,.01,{dl:.12})},
+  daktilo:(n=14)=>{let d=0;for(let i=0;i<n;i++){d+=R(.07,.16);N(.025,R(2400,3600),.07,{dl:d,t:'highpass'});T(R(150,200),.03,.03,{dl:d,t:'square',lp:600})}T(1900,.5,.025,{dl:d+.2})},
+  makas:()=>{[0,.18].forEach(d=>{N(.06,4200,.06,{dl:d,q:3});T(2400,.05,.02,{dl:d,t:'square',lp:4000})})},
+  kalem:()=>{for(let i=0;i<6;i++)N(R(.08,.18),R(3500,5000),.025,{dl:i*.2,q:2})},
+  telTit:()=>{for(let i=0;i<3;i++)T(140,.35,.05,{dl:i*.55,t:'sawtooth',lp:260})},
+  telEski:()=>{[0,1].forEach(k=>{for(let i=0;i<4;i++){T(1046,.08,.03,{dl:k*1.3+i*.12});T(1318,.08,.03,{dl:k*1.3+i*.12+.06})}})},
+  deklansor:()=>{N(.04,3000,.1,{q:2});N(.05,1600,.07,{dl:.07,q:2})},
+  alkis:(d=2.2)=>{const a=A();if(!a)return;for(let i=0;i<d*30;i++)N(.03,R(1200,3000),R(.01,.035),{dl:R(0,d),q:1.5})},
+  araba:()=>{N(.15,200,.12,{t:'lowpass'});T(48,1.6,.06,{t:'sawtooth',dl:.6,to:70,lp:220,at:.2});N(1.6,180,.06,{dl:.6,t:'lowpass',at:.3})},
+  otobusKalk:()=>{N(.5,R(2000,2600),.05,{at:.02,to:900,q:.6});T(42,2.6,.08,{t:'sawtooth',dl:.4,to:85,lp:240,at:.4});N(2.6,240,.07,{dl:.4,t:'lowpass',at:.5,to:420})},
+  korna:()=>{T(330,.5,.03,{t:'sawtooth',lp:900,dl:.1});T(415,.5,.02,{t:'sawtooth',lp:900,dl:.1})},
+  gemi:()=>{T(98,2.2,.05,{t:'sawtooth',lp:300,at:.4});T(147,2.2,.025,{t:'sawtooth',lp:300,at:.4})},
+  martı:()=>{[0,.35,.6].forEach(d=>T(R(1500,1800),.22,.015,{dl:d,to:R(900,1100),t:'triangle'}))},
+  kus:()=>{const n=Math.floor(R(2,5)),b=R(2800,4200);for(let i=0;i<n;i++)T(b*R(.9,1.15),.07,.012,{dl:i*R(.09,.15),to:b*R(.7,1.3)})},
+  guvercin:()=>{[0,.45].forEach(d=>T(R(380,420),.35,.025,{dl:d,to:R(330,360),at:.08}))},
+  kanat:()=>{for(let i=0;i<6;i++)N(.07,R(500,900),.06,{dl:i*.11})},
+  su:()=>{N(.4,700,.06,{at:.02,to:300,t:'lowpass'});T(R(600,900),.12,.015,{dl:.15,to:300})},
+  ates:()=>{N(2.4,500,.05,{at:.6,t:'lowpass'});for(let i=0;i<10;i++)N(.02,R(2500,4500),R(.03,.07),{dl:R(0,2.3),q:3})},
+  cizz:()=>{N(2.2,6000,.035,{t:'highpass',at:.5,rel:.6})},
+  keski:(n=5)=>{for(let i=0;i<n;i++){T(R(1700,2300),.12,.04,{dl:i*.42,t:'triangle'});N(.04,3500,.06,{dl:i*.42,q:3})}},
+  kedi:()=>{T(620,.5,.025,{t:'sawtooth',to:420,lp:1800,at:.08});T(930,.45,.012,{t:'triangle',to:640,at:.08})},
+  kalp:(n=4)=>{for(let i=0;i<n;i++){T(55,.14,.12,{dl:i*.9,t:'sine'});T(48,.12,.08,{dl:i*.9+.22,t:'sine'})}},
+  metal:()=>{T(220,.9,.05,{t:'square',lp:900});T(331,.7,.03,{t:'square',lp:900});N(.2,800,.12,{t:'lowpass'})},
+  ruzgarSert:()=>{N(2.6,420,.07,{at:.8,to:700,q:1.2})},
+  zar:()=>{for(let i=0;i<4;i++)N(.025,R(2000,3000),.08,{dl:i*R(.06,.1),q:4})},
+  tepsi:()=>{T(1180,.4,.02,{t:'triangle'});N(.1,900,.06)},
+  bayrak:()=>{for(let i=0;i<8;i++)N(.12,R(300,600),.04,{dl:i*R(.18,.26)})},
+  cay:()=>{N(1.8,R(2600,3200),.015,{at:.6,q:4})},
+  kitapKapa:()=>{N(.08,400,.14,{t:'lowpass'});N(.15,1500,.03,{dl:.02})},
+  ring:()=>{if(typeof SFX11!=='undefined'&&SFX11.ring)return SFX11.ring();[0,1,2].forEach(k=>{T(440,.35,.06,{dl:k*1.4});T(480,.35,.06,{dl:k*1.4+.38})})}
+ };
+ /* ---------- ortam döngüleri (her 1,6 sn bir parça; yumuşak geçiş) ---------- */
+ const BED={
+  oda:()=>{T(R(58,61),2.2,.012,{at:.6});if(ch(.35))N(.04,R(2500,3200),.03,{dl:R(0,1.5)})},
+  saat:()=>{T(58,2.2,.008,{at:.6});[0,.8].forEach(d=>N(.02,3200,.05,{dl:d}))},
+  koridor:()=>{T(100,2.2,.008,{t:'sawtooth',lp:400,at:.6});T(120,2.2,.005,{at:.6});if(ch(.15))N(.03,3000,.02)},
+  hastane:()=>{T(60,2.2,.008,{at:.6});if(ch(.5))T(1000,.1,.018,{dl:.4})},
+  gece:()=>{N(2.3,R(260,360),.025,{at:.7,rel:.8});if(ch(.18))N(1.6,R(500,800),.02,{at:.6,to:300})},
+  sokak:()=>{N(2.3,420,.035,{at:.7,rel:.8,t:'lowpass'});if(ch(.3))N(1.4,R(600,900),.025,{at:.5,to:350});if(ch(.12))FX.adim(2,R(0,1))},
+  kalabalik:()=>{for(let i=0;i<3;i++)N(2.2,R(380,900),.02,{at:.6,rel:.7,q:2.5,dl:R(0,.3)});if(ch(.15))FX.bardak()},
+  salon:()=>{for(let i=0;i<3;i++)N(2.2,R(300,700),.016,{at:.7,rel:.7,q:2,dl:R(0,.3)});N(2.2,180,.012,{at:.7,t:'lowpass'})},
+  kebap:()=>{BED.kalabalik();N(2.2,6500,.012,{t:'highpass',at:.6,rel:.6});if(ch(.25))FX.kasik()},
+  cayocak:()=>{BED.kalabalik();if(ch(.35))FX.bardak();if(ch(.15))FX.cay()},
+  kiraathane:()=>{BED.kalabalik();if(ch(.3))FX.zar();if(ch(.25))FX.bardak()},
+  kantin:()=>{BED.kalabalik();if(ch(.3))FX.tepsi()},
+  kogus:()=>{T(55,2.2,.01,{at:.6});if(ch(.25))N(.05,R(600,900),.03,{dl:R(0,1.4),t:'lowpass'});if(ch(.1))T(R(700,900),.05,.01,{dl:1})},
+  sahaf:()=>{T(59,2.2,.006,{at:.6});[0,.8].forEach(d=>N(.018,2800,.035,{dl:d}));if(ch(.12))FX.sayfa()},
+  kutup:()=>{T(59,2.2,.006,{at:.6});if(ch(.2))FX.sayfa();if(ch(.08))N(.05,400,.05,{t:'lowpass',dl:1})},
+  buro:()=>{BED.oda();if(ch(.4))FX.daktilo(Math.floor(R(3,7)))},
+  otogar:()=>{T(R(40,44),2.3,.03,{t:'sawtooth',lp:200,at:.7,rel:.8});N(2.3,300,.025,{at:.7,t:'lowpass'});BED.kalabalik();if(ch(.08))FX.korna()},
+  otopark:()=>{N(2.3,250,.02,{at:.7,t:'lowpass'});if(ch(.35))T(R(1400,2000),.3,.01,{dl:R(0,1.4)});if(ch(.1))FX.adim(2,.4)},
+  araba:()=>{T(R(52,56),2.3,.035,{t:'sawtooth',lp:180,at:.6,rel:.7});N(2.3,320,.04,{at:.6,rel:.7,t:'lowpass'})},
+  park:()=>{N(2.3,500,.012,{at:.7,rel:.8});if(ch(.55))FX.kus();if(ch(.1))FX.su()},
+  safak:()=>{N(2.3,320,.015,{at:.7,rel:.8});if(ch(.35))FX.kus()},
+  cami:()=>{N(2.3,450,.014,{at:.7,rel:.8});if(ch(.4))FX.guvercin();if(ch(.1))FX.kanat()},
+  kar:()=>{N(2.3,R(240,320),.04,{at:.7,rel:.8,q:1.2,to:R(300,500)});N(2.3,R(900,1300),.008,{at:.7,rel:.8})},
+  ruzgar:()=>{N(2.3,R(380,520),.04,{at:.7,rel:.8,q:1.4,to:R(500,800)})},
+  liman:()=>{N(2.3,500,.04,{at:.9,rel:.9,t:'lowpass',to:900});if(ch(.2))FX.martı();if(ch(.06))FX.gemi()},
+  koy:()=>{N(2.3,400,.014,{at:.7,rel:.8});if(ch(.45))FX.kus();if(ch(.08))T(R(500,600),.15,.012,{t:'triangle',dl:1})},
+  atolye:()=>{BED.koy();if(ch(.3))N(1.2,R(500,700),.02,{at:.2})},
+  pazar:()=>{BED.kalabalik();if(ch(.25))T(R(1700,2200),.2,.015,{t:'triangle',dl:R(0,1.3)});if(ch(.15))FX.adim(2)}
+ };
+ let cur=null,iv=null,last=0;
+ const stop=()=>{if(iv)clearInterval(iv);iv=null;cur=null};
+ const bed=k=>{last=Date.now();if(!k||k===cur)return;stop();if(!BED[k]||!on())return;cur=k;const f=()=>{if(Date.now()-last>45000||!on())return stop();try{BED[k]()}catch(_){}};f();iv=setInterval(f,1600)};
+ return {N,T,FX,BED,bed,stop,R,touch:()=>{last=Date.now()},cur:()=>cur}}
+
+/* ================= 11.89 · SESLER: mini oyunlar ve animasyonsuz anılar ================= */
+TRY11(()=>{
+ const on=()=>!!(AU&&AU.on&&AU.ctx)&&ON11('ses11');
+ window.SES65=()=>{try{return !!(AU&&AU.on)&&ON11('ses11')}catch(_){return true}};
+ window.AV65=()=>{try{return typeof SET9.av==='number'?SET9.av:1}catch(_){return 1}};
+ const L=SESLIB65(()=>{if(!on())return null;try{AU.resume();AU.bus9()}catch(_){}return [AU.ctx,AU.busA||AU.m]},on);
+ window.SL65=L;
+ /* ---- animasyonsuz anılar: ortam döngüsü ---- */
+ const ANB={1:'kar',2:'gece',3:'sokak',4:'sokak',5:'otogar',7:'sokak',14:'oda',15:'sokak',6:'saat',8:'kebap',9:'saat',12:'kar',16:'liman',17:'koridor'};
+ const ANF={5:'korna',14:'makas',15:'telEski',6:'vur',8:'cizz',9:'ring',12:'ruzgarSert',16:'ring',17:'adim'};
+ {const _ap=aniPlay;aniPlay=function(a,next,trig){try{const anim=typeof H10G==='object'&&H10G.on();if(!anim&&a&&ANB[a.id]&&on()){L.bed(ANB[a.id]);const f=ANF[a.id];if(f)setTimeout(()=>{try{L.FX[f]()}catch(_){}},a.id===9||a.id===16?2500:900);const n=next;next=function(){L.stop();return n&&n.apply(this,arguments)};const iv=setInterval(()=>{if(!document.querySelector('#dlgO.on,#cine.on')){L.stop();clearInterval(iv)}else L.touch()},1500)}}catch(e){console.error(e)}return _ap.call(this,a,next,trig)}}
+
+ /* ---- mini oyunlar ---- */
+ const GB={foto:'sokak',kalabalik:'kalabalik',plaka:'sokak',iz:'sokak',gorunmez:'sokak',mesafe:'sokak',kacis:'gece',
+  kilit:'oda',kasa:'saat',robot:'koridor',bomba:'saat',kablo:'oda',
+  frekans:'radyo',telsiz:'radyo',parazit:'radyo',dinle:'radyo',kulak:'radyo',mors:'radyo',
+  belge:'masa',mektup:'masa',yirtik:'masa',uv:'masa',murekkep:'masa',olukutu:'masa',sifre2:'masa',parola:'masa',hafiza:'masa',
+  sorgu:'sorgu',sorgula:'sorgu',manip:'sorgu',ikna:'cayocak',keskin:'ruzgar',nisan:'ruzgar',dovus:'gece'};
+ L.BED.radyo=()=>{L.N(2.3,R(1400,2000),.012,{at:.6,rel:.7,q:.5});if(Math.random()<.25)L.N(.15,R(800,1200),.02,{dl:R(0,1.5)})};
+ L.BED.masa=()=>{L.BED.oda();if(Math.random()<.15)L.FX.sayfa()};
+ L.BED.sorgu=()=>{L.T(100,2.2,.008,{t:'sawtooth',lp:400,at:.6});L.T(60,2.2,.008,{at:.6});[0,.8].forEach(d=>L.N(.02,3000,.03,{dl:d}))};
+ const R=L.R;
+ const ACIL={foto:'deklansor',kilit:'metal',kasa:'metal',belge:'kagit',mektup:'kagit',yirtik:'kagit',uv:'kagit',murekkep:'kagit',olukutu:'kagit',sifre2:'kagit',parola:'kagit',hafiza:'kagit',sorgu:'kapi',sorgula:'kapi',manip:'kapi',kacis:'adim',robot:'metal',bomba:'metal',kablo:'metal'};
+ let G=null;
+ Object.keys(MG).forEach(k=>{const f=MG[k];if(typeof f!=='function'||f._s65)return;const w=function(done,...rest){G=k;try{if(on()){L.bed(GB[k]||'oda');const a=ACIL[k];if(a)setTimeout(()=>{try{L.FX[a]()}catch(_){}},150)}}catch(_){}
+   const d=function(sc){try{L.stop();if(G===k)G=null;if(on()&&typeof sc==='number'){if(sc>=.6){L.T(523,.25,.035,{t:'triangle'});L.T(784,.4,.03,{t:'triangle',dl:.18})}else if(sc<.35){L.T(220,.4,.035,{t:'triangle'});L.T(185,.5,.03,{t:'triangle',dl:.2})}}}catch(_){}return done&&done.apply(this,arguments)};
+   return f.call(this,d,...rest)};w._s65=1;MG[k]=w});
+ /* dokunuşlar */
+ const OZEL={fShot:'deklansor',lPush:null};
+ document.addEventListener('pointerdown',e=>{try{if(!G||!on())return;const box=MB();if(!box||!box.contains(e.target))return;L.touch();const b=e.target.closest('button,[data-i],[data-k],[data-v],.opt,.card,.tile,.pin,.cell,.key');if(!b)return;
+  if(b.id==='mgSkip')return;if(b.id==='lPush'){L.T(R(1400,1800),.05,.05,{t:'square',lp:3000});L.N(.04,2500,.06,{q:3});return}
+  if(OZEL[b.id]){L.FX[OZEL[b.id]]();return}
+  if(G==='mors'||G==='dinle'||G==='kulak')return;
+  if(['belge','mektup','yirtik','uv','murekkep','olukutu','hafiza'].includes(G)&&Math.random()<.5)return L.FX.sayfa();
+  L.N(.025,R(2200,3200),.05,{q:2});L.T(R(900,1200),.03,.02,{t:'square',lp:2500})}catch(_){}},true);
+ /* doğru / yanlış mesajları */
+ const IYI=/isabet|doğru|tık!|güzel|tamam|yakala|savuştur|başar|açıldı|buldun|eşleşti|çözdün|temiz|✓|kilit açık|fotoğraf/i,KOT=/yanlış|ıskala|fark edil|kaçırdın|geç kaldın|hata|sıkış|kıvılcım|✗|patla|yakalandın|kaybett|şüphe/i;
+ let lastF=0;const fb=t=>{const n=Date.now();if(n-lastF<250||!on())return;lastF=n;if(KOT.test(t)){L.T(196,.18,.04,{t:'square',lp:900});L.T(147,.25,.035,{t:'square',lp:700,dl:.09})}else if(IYI.test(t)){L.T(R(880,940),.12,.03,{t:'triangle'});L.T(R(1300,1400),.18,.025,{t:'triangle',dl:.08})}};
+ let lastT=0;
+ const mo=new MutationObserver(ms=>{if(!G)return;for(const m of ms){try{const el=m.type==='characterData'?m.target.parentElement:m.target;if(!el||!el.id)continue;
+   if(m.type==='attributes'&&el.parentElement&&el.parentElement.classList.contains('timer')){const w=parseFloat(el.style.width);const n=Date.now();if(w>0&&w<22&&n-lastT>950&&on()){lastT=n;L.N(.03,3400,.05,{q:3});L.T(1500,.03,.015,{t:'square',lp:3000})}continue}
+   if(/Msg$|msg$/.test(el.id)&&el.textContent)fb(el.textContent)}catch(_){}}});
+ const box=MB&&MB();if(box)mo.observe(box,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style']});
+
+ /* ---- yönetici: Sesler ---- */
+ const LST=[['oda','Oda'],['saat','Saatli oda'],['koridor','Koridor'],['hastane','Hastane'],['gece','Gece sokak'],['sokak','Sokak'],['kalabalik','Kalabalık'],['salon','Salon'],['kebap','Kebapçı'],['cayocak','Çay ocağı'],['kiraathane','Kıraathane'],['kantin','Kantin'],['kogus','Koğuş'],['sahaf','Sahaf'],['kutup','Kütüphane'],['buro','Büro'],['otogar','Otogar'],['otopark','Otopark'],['araba','Araba içi'],['park','Park'],['safak','Şafak'],['cami','Cami avlusu'],['kar','Kar'],['ruzgar','Rüzgâr'],['liman','Liman'],['koy','Köy'],['pazar','Pazar'],['radyo','Telsiz (mini oyun)'],['masa','Masa (mini oyun)'],['sorgu','Sorgu (mini oyun)']];
+ const FXL=['adim','kapi','kapiCan','vur','kagit','sayfa','bardak','kasik','daktilo','makas','kalem','telTit','telEski','ring','deklansor','alkis','araba','otobusKalk','korna','gemi','martı','kus','guvercin','kanat','su','ates','cizz','keski','kedi','kalp','metal','ruzgarSert','zar','tepsi','bayrak'];
+ const FXN={adim:'Adımlar',kapi:'Kapı',kapiCan:'Sahaf kapısı (çan)',vur:'Kapı vuruşu',kagit:'Kâğıt',sayfa:'Sayfa',bardak:'Çay bardağı',kasik:'Kaşık',daktilo:'Daktilo',makas:'Makas',kalem:'Kalem',telTit:'Telefon titreşimi',telEski:'Eski cep telefonu',ring:'Telefon zili (o gece)',deklansor:'Deklanşör',alkis:'Alkış',araba:'Araba',otobusKalk:'Otobüs kalkıyor',korna:'Korna',gemi:'Gemi düdüğü',martı:'Martı',kus:'Kuş',guvercin:'Güvercin',kanat:'Kanat',su:'Su',ates:'Ateş',cizz:'Izgara',keski:'Keski',kedi:'Kedi',kalp:'Kalp atışı',metal:'Demir kapı',ruzgarSert:'Sert rüzgâr',zar:'Tavla zarı',tepsi:'Tepsi',bayrak:'Bayrak'};
+ window.SES65A=()=>{try{AU.init();AU.resume()}catch(_){}const o=document.createElement('div');o.className='ses65';o.style.cssText='position:fixed;inset:0;z-index:9999;display:block;background:#0d0f14;overflow:auto;padding:calc(var(--sat,0px) + 14px) 14px 30px;color:#e8e2d0;font:14px "IBM Plex Sans",sans-serif';
+  const bt=(d,a,l)=>`<button data-${d}="${a}" style="display:inline-block;width:auto;min-width:0;height:auto;margin:3px;padding:7px 10px;border-radius:9px;border:1px solid #3a3226;background:#1c1914;color:#e8e2d0;font:13px inherit">${l}</button>`;
+  o.innerHTML=`<h2 style="margin:4px 0">Sesler · dinle</h2><p style="opacity:.7;margin:0 0 6px">Ortam döngüsü 45 sn çalar; "Durdur" ile kes.</p><h3>Ortamlar</h3>${LST.map(([k,l])=>bt('b',k,l)).join('')}<h3>Efektler</h3>${FXL.map(k=>bt('f',k,FXN[k]||k)).join('')}<div style="margin-top:12px">${bt('x','stop','■ Durdur')}${bt('x','geri','← Yönetici menüsü')}</div>`;
+  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!on()){toast('Ses kapalı ya da "Yeni sesler" ayarı kapalı');return}if(b.dataset.b){L.stop();L.bed(b.dataset.b);toast('Ortam: '+b.textContent)}else if(b.dataset.f){L.FX[b.dataset.f]();toast('Efekt: '+b.dataset.f)}else if(b.dataset.x==='stop')L.stop();else if(b.dataset.x==='geri'){L.stop();o.remove();setTimeout(admPanel9,100)}};
+  document.body.appendChild(o)};
+ try{if(!ADMC11.some(x=>x&&x[0]==='ses65'))ADMC11.push(['ses65','Sesler · ortamlar ve efektleri dinle'])}catch(_){}
+ {const _a=admCin11;admCin11=function(k){if(k==='ses65'){try{document.querySelectorAll('#adm9').forEach(e=>e.remove())}catch(_){}return SES65A()}return _a.apply(this,arguments)}}
 });
 
 </script>
