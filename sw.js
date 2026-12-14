@@ -1,5 +1,5 @@
 /* Haberci servis işçisi: oyun bir kez açılınca internetsiz de çalışır; yeni sürüm gelince kendini yeniler */
-const C='haberci-11.96';
+const C='haberci-11.97';
 const F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
