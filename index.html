@@ -14017,6 +14017,9 @@ TRY11(()=>{
 /* 11.90 · Kırık Telsiz sonunda aile satırı sonla çelişmesin (aile başka şehre taşındı) */
 TRY11(()=>{const _e=end;end=function(){const r=_e.apply(this,arguments);const fix=()=>{try{const k=S&&(S.finR||S.end);if(k!=='kirik')return;const es=(S.fam&&S.fam.es)||'',coc=(S.fam&&S.fam.coc)||'';
   document.querySelectorAll('#end li, #end p').forEach(li=>{if(/Bütün bu yıllar boyunca|Evde sessiz akşamlar/.test(li.textContent))li.textContent=`${es} ve ${coc} bayramlarda arıyor. Konuşmalar kısa sürüyor; kimse ne iş yaptığını sormuyor.`})}catch(_){}};fix();setTimeout(fix,0);setTimeout(fix,400);return r}});
+/* 11.91 · ŞİBUMİ: Gökhun Bey Kuğulu Park'taki hesaptan sonra gittiyse bankta oturmaz */
+TRY11(()=>{const _sb=sibumi9;sibumi9=function(){const r=_sb.apply(this,arguments);TRY11(()=>{if(!(S&&S.flags&&S.flags.gkInfaz53))return;const o=$('sbm9');if(!o)return;
+ o.querySelectorAll('p').forEach(p=>{const t=p.textContent;if(/^Dördüncü bankta Gökhun Bey/.test(t))p.textContent='Dördüncü bank boş. Üstünde beyaz bir Go taşı unutulmuş. Kimin bıraktığını biliyorsun.';else if(/^Gökhun Bey bir taş uzatıyor/.test(t))p.textContent='Cebindeki sahaf anahtarını avucunda sıkıyorsun. Bu oyunu sen bitireceksin.'})},null);return r}},null);
 
 /* ---- 11.89 · ses kütüphanesi (ana sayfa ve sahne motoru ortak) ---- */
 function SESLIB65(getA,on){let MG=null;const A=()=>{const r=getA();if(!r)return null;MG=r[1];return r[0]};
